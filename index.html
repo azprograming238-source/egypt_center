@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Egypt center</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+    <script type="text/javascript">
+        (function () {
+            emailjs.init("YOUR_USER_ID"); // Replace with your EmailJS user ID
+        })();
+    </script>
+</head>
+
+<body dir="ltr">
+    <div class="header">
+        <img class="img" src="background (2).jpeg">
+        <h1>مركز مصر</h1>
+    </div>
+
+    <div class="container">
+
+        <div class="content">
+
+            <div class="right">
+                <span class="contact-item" id="call">
+                    <img src="call.png" alt="Phone">
+                    <a href="tel:01026160761">01026160761</a>
+                </span>
+                <span class="contact-item" id="whatsapp">
+                    <img src="phone.png" alt="WhatsApp">
+                    <a href="https://wa.me/+201026160761" target="_blank">راسلنا على الواتساب</a>
+                </span>
+                <span class="contact-item" id="facebook">
+                    <img src="communication.png" alt="Facebook">
+                    <a href="https://www.facebook.com/share/1AZwCzYsMN" target="_blank">انضم الينا فى الفيسبوك</a>
+                </span>
+                <span class="contact-item" id="location">
+                    <img src="placeholder.png" alt="Location">
+                    <a href="https://maps.app.goo.gl/etKoFS573Dp2rb2s5" target="_blank">الموقع</a>
+                </span>
+            </div>
+            <div class="left">
+                <div class="time">
+                    <h3>ساعات العمل</h3>
+                    <p>من السبت الى الاربعاء</p>
+                    <p>من 4 عصرا الى 9 مساءا</p>
+                    <p>ساعات حضور الدكتور</p>
+                    <p>من 5 عصرا الى 8 مساءا</p>
+                </div>
+
+                <div class="abbi">
+                    <h3>التخصصات</h3>
+                    <p>علاج اصابات ملاعب</p>
+                    <p>علاج آلام العمود الفقري</p>
+                    <p>علاج تقوسات العمود الفقري</p>
+                    <p>علاج التهابات الاعصاب الطرفية</p>
+                    <p>تخسيس و نحافه</p>
+                </div>
+            </div>
+
+        </div>
+
+        <marquee class="marquee" direction="right" scrollamount="10">
+            <p class="marquee-text">مركز مصر للعلاج الطبيعي و
+                التخسيس&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;إن كان هناك اية شكاوى يرجى كتابتها
+                فى الصندوق بالاسفل</p>
+        </marquee>
+
+        <div class="feedback">
+            <h3>صندوق الشكاوى</h3>
+            <form id="feedback-form">
+                <textarea name="message" id="message" placeholder="اكتب شكواك هنا..." required></textarea>
+                <button type="submit">ارسال</button>
+            </form>
+
+        </div>
+
+        <footer>
+            <p>&copy; 2026 مركز مصر للعلاج الطبيعي و التخسيس. جميع الحقوق محفوظة.</p>
+            <p>تم تصميم هذا الموقع بواسطة <b><i><u>عبدالحافظ مصطفى</u></i></b> للتواصل <a
+                    href="tel:01203427325">01203427325</a></p>
+        </footer>
+
+        <script>
+            document.getElementById('feedback-form').addEventListener('submit', function (event) {
+                event.preventDefault();
+
+                const message = document.getElementById('message').value;
+
+                emailjs.send("YOUR_SERVICE_ID", "YOUR_TEMPLATE_ID", {
+                    message: message,
+                    to_email: "azprograming238@gmail.com"
+                })
+                    .then(function (response) {
+                        alert("تم إرسال الرسالة بنجاح!");
+                        document.getElementById('feedback-form').reset();
+                    }, function (error) {
+                        alert("حدث خطأ في الإرسال. يرجى المحاولة مرة أخرى.");
+                        console.log('FAILED...', error);
+                    });
+            });
+        </script>
+
+</body>
+
+</html>
